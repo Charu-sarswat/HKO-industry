@@ -1,0 +1,32 @@
+{
+  "name": "HKO Industries Private Limited",
+  "short_name": "HKO Industries",
+  "description": "IATF 16949:2016 and ISO 9001:2015 certified manufacturer of precision plastic injection moulded parts and sub-assemblies at IMT Bawal, Haryana.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0F1236",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-16x16.png",
+      "sizes": "16x16",
+      "type": "image/png"
+    }
+  ]
+}

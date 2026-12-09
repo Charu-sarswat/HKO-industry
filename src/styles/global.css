@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #262C6E;
+  --color-navy-d: #171B4A;
+  --color-navy-dd: #0F1236;
+  --color-red: #E1251B;
+  --color-red-d: #C21810;
+  --color-ink: #141733;
+  --color-ink-2: #4A5070;
+  --color-mut: #5A607A;
+  --color-bg: #F4F5F9;
+  --color-line: #E2E4EE;
+  --font-sans: "Plus Jakarta Sans", system-ui, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --shadow-card: 0 1px 2px rgba(20, 23, 51, .05), 0 16px 36px -18px rgba(20, 23, 51, .22);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background: #fff;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-red);
+    outline-offset: 2px;
+  }
+}
+
+/* Burger menu bars */
+.burger i,
+.burger i::before,
+.burger i::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background: var(--color-navy);
+  margin: auto;
+  position: relative;
+  content: "";
+}
+
+.burger i::before {
+  position: absolute;
+  top: -6px;
+}
+
+.burger i::after {
+  position: absolute;
+  top: 6px;
+}
+
+/* Floating hero cards */
+@keyframes bob {
+  0%, 100% {
+    transform: translateZ(80px);
+  }
+  50% {
+    transform: translateZ(80px) translateY(-10px);
+  }
+}
+
+.animate-bob {
+  animation: bob 6s ease-in-out infinite;
+}
+
+/* Process steps CSS counter & QC Gate badge */
+.steps-counter {
+  counter-reset: s;
+}
+
+.st-item::before {
+  counter-increment: s;
+  content: counter(s, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: #ff5a51;
+  display: block;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 640px) {
+  .st-item::before {
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+}
+
+.st-qc::after {
+  content: "QC GATE";
+  position: absolute;
+  right: 16px;
+  top: 20px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: #ff5a51;
+  border: 1px solid rgba(255, 90, 81, .5);
+  padding: 3px 7px;
+  border-radius: 6px;
+}
+
+@media (max-width: 640px) {
+  .st-qc::after {
+    right: 10px;
+    top: 12px;
+    font-size: 8.5px;
+    padding: 2px 5px;
+  }
+}
+
+/* Team bar fill animation on scroll reveal */
+.bar-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: var(--w);
+  background: linear-gradient(90deg, var(--color-navy), var(--color-red));
+  border-radius: 5px;
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 1.4s cubic-bezier(.3, .7, .2, 1);
+}
+
+.on .bar-fill::after {
+  transform: scaleX(1);
+}
+
+/* Org chart vertical dashed connectors */
+.org-lv + .org-lv::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  height: 22px;
+  border-left: 1px dashed rgba(255, 255, 255, .3);
+}
+
+/* Scroll reveal */
+.rv {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity .8s, transform .8s;
+}
+
+.rv.on {
+  opacity: 1;
+  transform: none;
+}
+
+.d1 {
+  transition-delay: .1s;
+}
+
+.d2 {
+  transition-delay: .2s;
+}
+
+.d3 {
+  transition-delay: .3s;
+}
+
+/* 3D effects */
+[data-tilt] {
+  --rx: 0deg;
+  --ry: 0deg;
+  transform: perspective(1100px) rotateX(calc(var(--bx, 0deg) + var(--rx))) rotateY(calc(var(--by, 0deg) + var(--ry)));
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.2, .7, .2, 1);
+  will-change: transform;
+}
+
+[data-tilt].hot {
+  transition: transform .12s linear;
+}
+
+.gl {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 0%), rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 58%);
+  opacity: var(--go, 0);
+  transition: opacity .45s;
+  mix-blend-mode: soft-light;
+}
+
+.p3d {
+  position: relative;
+  overflow: visible !important;
+  transform-style: flat !important;
+}
+
+.p3d .obj {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  z-index: 2;
+  max-height: 80%;
+  max-width: 84%;
+  object-fit: contain;
+  animation: float3d 7s ease-in-out infinite;
+  filter: drop-shadow(0 24px 18px rgba(15, 18, 54, .30)) drop-shadow(0 5px 5px rgba(15, 18, 54, .20));
+  backface-visibility: hidden;
+}
+
+.p3d .flr {
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 7%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(15, 18, 54, .38), rgba(15, 18, 54, 0));
+  filter: blur(3px);
+  animation: flr 7s ease-in-out infinite;
+  z-index: 1;
+}
+
+.d1 .obj,
+.d1 .flr,
+.p3d.dd1 .obj,
+.p3d.dd1 .flr {
+  animation-delay: -2.3s;
+}
+
+.d2 .obj,
+.d2 .flr,
+.p3d.dd2 .obj,
+.p3d.dd2 .flr {
+  animation-delay: -4.6s;
+}
+
+@keyframes float3d {
+  0%, 100% {
+    transform: perspective(700px) translateY(0) rotateY(-18deg) rotateX(8deg) scale(.96);
+  }
+  50% {
+    transform: perspective(700px) translateY(-9px) rotateY(18deg) rotateX(3deg) scale(.96);
+  }
+}
+
+@keyframes flr {
+  50% {
+    transform: scaleX(.8);
+    opacity: .55;
+  }
+}
+
+@media (max-width: 640px) {
+  .p3d .obj {
+    max-height: 74%;
+    max-width: 80%;
+    animation-name: float3dm;
+  }
+}
+
+@keyframes float3dm {
+  0%, 100% {
+    transform: perspective(600px) translateY(0) rotateY(-16deg) rotateX(7deg) scale(.95);
+  }
+  50% {
+    transform: perspective(600px) translateY(-6px) rotateY(16deg) rotateX(3deg) scale(.95);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p3d .obj,
+  .p3d .flr {
+    animation: none;
+  }
+  [data-tilt] {
+    transform: none;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+}
